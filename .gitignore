@@ -1,0 +1,17 @@
+# Entorno virtual
+venv*/
+.venv/
+
+# Contraseñas y variables privadas
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Base de datos local y archivos de entrega
+*.sqlite3
+*.pdf
