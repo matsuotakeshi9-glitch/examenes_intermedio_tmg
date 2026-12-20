@@ -1,0 +1,17 @@
+{% extends "restaurante_app/base.html" %}
+
+{% block title %}Eliminar pedido{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm bg-white border-danger">
+  <div class="card-header bg-danger text-white">Confirmar eliminación</div>
+  <div class="card-body">
+    <p class="mb-4">¿Está seguro de que desea eliminar el pedido N.º {{ pedido.pk|stringformat:"03d" }} del comensal {{ pedido.comensal.nombre }}?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+      <a href="{% url 'restaurante_app:pedido_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

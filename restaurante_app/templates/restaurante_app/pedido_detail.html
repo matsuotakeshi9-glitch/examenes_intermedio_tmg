@@ -1,0 +1,35 @@
+{% extends "restaurante_app/base.html" %}
+
+{% block title %}Pedido N.º {{ pedido.pk }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm bg-white">
+  <div class="card-header">Detalle del pedido N.º {{ pedido.pk|stringformat:"03d" }}</div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">ID</dt>
+      <dd class="col-sm-9">{{ pedido.id }}</dd>
+
+      <dt class="col-sm-3">Fecha</dt>
+      <dd class="col-sm-9">{{ pedido.fecha|date:"d/m/Y" }}</dd>
+
+      <dt class="col-sm-3">Comensal</dt>
+      <dd class="col-sm-9">{{ pedido.comensal.nombre }} {{ pedido.comensal.apellido }} (DNI {{ pedido.comensal.dni }})</dd>
+
+      <dt class="col-sm-3">Mesero</dt>
+      <dd class="col-sm-9">{{ pedido.mesero.nombre }} ({{ pedido.mesero.nacionalidad }}, {{ pedido.mesero.edad }} años)</dd>
+
+      <dt class="col-sm-3">Plato</dt>
+      <dd class="col-sm-9">{{ pedido.plato.nombre }}</dd>
+
+      <dt class="col-sm-3">Precio del plato</dt>
+      <dd class="col-sm-9">S/ {{ pedido.plato.precio|floatformat:2 }}</dd>
+    </dl>
+  </div>
+  <div class="card-footer">
+    <a href="{% url 'restaurante_app:pedido_list' %}" class="btn btn-secondary btn-sm">Volver al listado</a>
+    <a href="{% url 'restaurante_app:pedido_update' pedido.pk %}" class="btn btn-warning btn-sm">Editar</a>
+    <a href="{% url 'restaurante_app:pedido_delete' pedido.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+  </div>
+</div>
+{% endblock %}

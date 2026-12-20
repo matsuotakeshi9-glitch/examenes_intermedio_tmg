@@ -1,0 +1,71 @@
+{% extends "restaurante_app/base.html" %}
+
+{% block title %}Estadísticas de pedidos{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Estadísticas de pedidos</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6">
+    <div class="card text-center bg-white border-success">
+      <div class="card-body">
+        <p class="text-muted mb-1">Total de pedidos registrados</p>
+        <p class="display-6 mb-0">{{ total_pedidos }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6">
+    <div class="card text-center bg-white border-primary">
+      <div class="card-body">
+        <p class="text-muted mb-1">Pedidos de meseros peruanos</p>
+        <p class="display-6 mb-0">{{ total_pedidos_peruanos }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4 bg-white">
+  <div class="card-header">Platos con precio mayor a S/ 20 (de mayor a menor)</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr><th>Plato</th><th>Precio</th></tr>
+      </thead>
+      <tbody>
+        {% for plato in platos_caros %}
+        <tr>
+          <td>{{ plato.nombre }}</td>
+          <td>S/ {{ plato.precio|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2" class="text-center text-muted">No hay platos con precio mayor a S/ 20.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card bg-white">
+  <div class="card-header">Pedidos atendidos por meseros de nacionalidad peruana</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr><th>ID</th><th>Fecha</th><th>Comensal</th><th>Mesero</th><th>Plato</th></tr>
+      </thead>
+      <tbody>
+        {% for pedido in pedidos_peruanos %}
+        <tr>
+          <td>{{ pedido.id }}</td>
+          <td>{{ pedido.fecha|date:"d/m/Y" }}</td>
+          <td>{{ pedido.comensal.nombre }} {{ pedido.comensal.apellido }}</td>
+          <td>{{ pedido.mesero.nombre }}</td>
+          <td>{{ pedido.plato.nombre }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">No hay pedidos de meseros peruanos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
