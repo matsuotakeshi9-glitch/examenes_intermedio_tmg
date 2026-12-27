@@ -1,2 +1,17 @@
-﻿.env
+# Entorno virtual
+venv*/
+.venv/
 venv_restaurante/
+
+# Contraseñas
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Base de datos local
+*.sqlite3

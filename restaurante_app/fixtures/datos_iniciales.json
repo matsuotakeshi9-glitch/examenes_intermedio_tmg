@@ -1,0 +1,23 @@
+[
+ {"model": "restaurante_app.plato", "pk": 1, "fields": {"nombre": "Ceviche clásico", "precio": "32.00"}},
+ {"model": "restaurante_app.plato", "pk": 2, "fields": {"nombre": "Lomo saltado", "precio": "35.50"}},
+ {"model": "restaurante_app.plato", "pk": 3, "fields": {"nombre": "Ají de gallina", "precio": "24.00"}},
+ {"model": "restaurante_app.plato", "pk": 4, "fields": {"nombre": "Causa limeña", "precio": "18.00"}},
+ {"model": "restaurante_app.mesero", "pk": 1, "fields": {"nombre": "Carlos Ramírez", "nacionalidad": "Peruana", "edad": 28}},
+ {"model": "restaurante_app.mesero", "pk": 2, "fields": {"nombre": "María Gómez", "nacionalidad": "Colombiana", "edad": 25}},
+ {"model": "restaurante_app.mesero", "pk": 3, "fields": {"nombre": "Luis Fernández", "nacionalidad": "Venezolana", "edad": 31}},
+ {"model": "restaurante_app.mesero", "pk": 4, "fields": {"nombre": "Ana Torres", "nacionalidad": "Chilena", "edad": 23}},
+ {"model": "restaurante_app.mesero", "pk": 5, "fields": {"nombre": "Diego Silva", "nacionalidad": "Argentina", "edad": 29}},
+ {"model": "restaurante_app.comensal", "pk": 1, "fields": {"nombre": "Rosa", "apellido": "Quispe Huamán", "dni": "45781236"}},
+ {"model": "restaurante_app.comensal", "pk": 2, "fields": {"nombre": "Jorge", "apellido": "Mendoza Ríos", "dni": "70123458"}},
+ {"model": "restaurante_app.comensal", "pk": 3, "fields": {"nombre": "Lucía", "apellido": "Vargas Paredes", "dni": "62345891"}},
+ {"model": "restaurante_app.comensal", "pk": 4, "fields": {"nombre": "Pedro", "apellido": "Castillo Rojas", "dni": "48901237"}},
+ {"model": "restaurante_app.pedido", "pk": 1, "fields": {"fecha": "2026-12-01", "comensal": 1, "mesero": 1, "plato": 1}},
+ {"model": "restaurante_app.pedido", "pk": 2, "fields": {"fecha": "2026-12-01", "comensal": 2, "mesero": 2, "plato": 2}},
+ {"model": "restaurante_app.pedido", "pk": 3, "fields": {"fecha": "2026-12-02", "comensal": 3, "mesero": 3, "plato": 3}},
+ {"model": "restaurante_app.pedido", "pk": 4, "fields": {"fecha": "2026-12-02", "comensal": 4, "mesero": 4, "plato": 4}},
+ {"model": "restaurante_app.pedido", "pk": 5, "fields": {"fecha": "2026-12-03", "comensal": 1, "mesero": 5, "plato": 2}},
+ {"model": "restaurante_app.pedido", "pk": 6, "fields": {"fecha": "2026-12-04", "comensal": 2, "mesero": 1, "plato": 3}},
+ {"model": "restaurante_app.pedido", "pk": 7, "fields": {"fecha": "2026-12-05", "comensal": 3, "mesero": 2, "plato": 4}},
+ {"model": "restaurante_app.pedido", "pk": 8, "fields": {"fecha": "2026-12-06", "comensal": 4, "mesero": 3, "plato": 1}}
+]
